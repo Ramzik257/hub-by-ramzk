@@ -1,0 +1,27 @@
+# local / OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# editors
+.idea/
+.vscode/
+*.swp
+
+# env / secrets
+.env
+.env.*
+*.pem
+*.key
+
+# OpenServer project meta (local)
+.osp/
+
+# logs / temp
+*.log
+tmp/
+temp/
+
+# optional generated sources
+assets/img/*-src.jpg
+assets/img/*-src.png
