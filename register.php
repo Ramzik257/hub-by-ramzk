@@ -71,6 +71,7 @@ $flash = take_flash();
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/auth.css">
+  <?php require __DIR__ . '/includes/theme-boot.php'; ?>
 </head>
 <body>
   <main class="auth-page">
@@ -80,7 +81,7 @@ $flash = take_flash();
 
         <div class="brand-hero">
           <p class="eyebrow">Новый слот в лобби</p>
-          <h1>Hub <span>by Ramzk</span></h1>
+          <h1>Hub <span>by Ramzik</span></h1>
           <p>Заведи профиль один раз — дальше тикеты за стримы, магазин и прогнозы на героев на миникарте.</p>
         </div>
       </div>
@@ -124,6 +125,8 @@ $flash = take_flash();
         <h2>Регистрация</h2>
         <p>Короткий ник, почта, пароль — и слот твой.</p>
       </div>
+
+      <?php $themeSwitchClass = 'theme-switch theme-switch--auth'; require __DIR__ . '/includes/theme-switch.php'; ?>
 
       <?php if ($flash): ?>
         <div class="alert alert-<?= e($flash['type'] === 'success' ? 'success' : 'error') ?>">
@@ -179,6 +182,7 @@ $flash = take_flash();
     </section>
   </main>
 
+  <script src="/assets/js/theme.js"></script>
   <script src="/assets/js/auth.js"></script>
 </body>
 </html>

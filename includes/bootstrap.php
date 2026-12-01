@@ -23,7 +23,9 @@ function current_user(): ?array
         return $user;
     }
 
-    $stmt = db()->prepare('SELECT id, username, email, tickets, created_at FROM users WHERE id = ? LIMIT 1');
+    $stmt = db()->prepare(
+        'SELECT id, username, email, tickets, avatar, created_at FROM users WHERE id = ? LIMIT 1'
+    );
     $stmt->execute([(int) $_SESSION['user_id']]);
     $user = $stmt->fetch() ?: null;
 
@@ -32,6 +34,18 @@ function current_user(): ?array
     }
 
     return $user;
+}
+
+function user_avatar_url(?array $user): string
+{
+    $avatar = trim((string) ($user['avatar'] ?? ''));
+    $relative = ltrim(str_replace('\\', '/', $avatar), '/');
+
+    if ($relative !== '' && is_file(__DIR__ . '/../' . $relative)) {
+        return '/' . $relative;
+    }
+
+    return '';
 }
 
 function require_guest(): void

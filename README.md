@@ -25,9 +25,10 @@ C:\OSPanel\modules\PHP-8.3\php.exe -S 127.0.0.1:8080 -t C:\Users\User\Desktop\do
 
 | Страница | URL |
 |----------|-----|
+| Главная | `/index.php` |
+| Профиль | `/profile.php` |
 | Регистрация | `/register.php` |
 | Вход | `/login.php` |
-| Кабинет | `/index.php` |
 | Выход | `/logout.php` |
 
 Тестовый аккаунт (можно пересоздать): `reportuser` / `secret12`

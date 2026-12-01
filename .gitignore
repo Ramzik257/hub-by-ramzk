@@ -25,3 +25,7 @@ temp/
 # optional generated sources
 assets/img/*-src.jpg
 assets/img/*-src.png
+
+# user uploads
+assets/uploads/avatars/*
+!assets/uploads/avatars/.gitkeep

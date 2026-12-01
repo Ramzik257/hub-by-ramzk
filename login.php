@@ -42,11 +42,12 @@ $flash = take_flash();
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Вход — Hub by Ramzk</title>
+  <title>Вход — Hub by Ramzik</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/auth.css">
+  <?php require __DIR__ . '/includes/theme-boot.php'; ?>
 </head>
 <body>
   <main class="auth-page">
@@ -56,7 +57,7 @@ $flash = take_flash();
 
         <div class="brand-hero">
           <p class="eyebrow">Киберспортивный хаб</p>
-          <h1>Hub <span>by Ramzk</span></h1>
+          <h1>Hub <span>by Ramzik</span></h1>
           <p>Стримы, тикеты, ладер и прогнозы на пики — всё в одном месте для тех, кто смотрит мету, а не только хайлайты.</p>
         </div>
       </div>
@@ -103,6 +104,8 @@ $flash = take_flash();
         <p>Ник или почта — и ты снова в матчдее.</p>
       </div>
 
+      <?php $themeSwitchClass = 'theme-switch theme-switch--auth'; require __DIR__ . '/includes/theme-switch.php'; ?>
+
       <?php if ($flash): ?>
         <div class="alert alert-<?= e($flash['type'] === 'success' ? 'success' : 'error') ?>">
           <?= e($flash['message']) ?>
@@ -141,6 +144,7 @@ $flash = take_flash();
     </section>
   </main>
 
+  <script src="/assets/js/theme.js"></script>
   <script src="/assets/js/auth.js"></script>
 </body>
 </html>
